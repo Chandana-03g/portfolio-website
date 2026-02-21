@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------ */
+/* GLOBAL BASE */
+/* ------------------------------------------------ */
+
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  font-family: Outfit, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------ */
+/* LIGHT MODE */
+/* ------------------------------------------------ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* BASE BACKGROUND */
+  --bg-page: #ffffff;
+
+  /* GRADIENT OVERLAY */
+  --gradient-blue:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(33, 135, 251, 0.1),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(0, 100, 255, 0.12),
+      transparent 50%
+    );
+
+  /* OTHER COLORS (unchanged) */
+  --bg-navbar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-footer: #f5f7fb;
+--navbar-border: rgba(0, 0, 0, 0.15);
+;
+
+
+--skill-bg: #f1f5f9;
+--skill-text: #1e293b;
+--skill-border: rgba(15, 23, 42, 0.08);
+
+  --text-heading: #0a0a0a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --nav-text: #0a0a0a;
+
+  --accent: #003D99;
+  --accent-hover: #0960e2;
+
+  --btn-color: #003D99;
+  --btn-fill: rgba(0, 61, 153, 0.12);
+  --btn-glow: 0 8px 20px rgba(0, 61, 153, 0.25);
+  --btn-text: #ffffff;
+  --btn-bg: #2563eb;
+  --btn-border: #2563eb;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #111827;
+  --btn-secondary-border: rgba(24, 33, 55, 0.18);
+
+  --border-main: rgba(24, 33, 55, 0.18);
+
+--shadow: 0 8px 24px rgba(19, 26, 43, 0.12);
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+
+  --gradient-blue:
+  radial-gradient(
+    circle at 85% 20%,
+    rgba(0, 120, 255, 0.18),
+    transparent 50%
+  ),
+  radial-gradient(
+    circle at 15% 80%,
+    rgba(0, 100, 255, 0.15),
+    transparent 55%
+  );
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+/* ------------------------------------------------ */
+/* DARK MODE */
+/* ------------------------------------------------ */
+
+.dark {
+  /* BASE BACKGROUND */
+  --bg-page: #000000;
+
+  /* GRADIENT OVERLAY */
+  --gradient-blue:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(108, 124, 255, 0.18),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(60, 90, 255, 0.22),
+      transparent 55%
+    );
+
+  /* OTHER COLORS */
+  --bg-navbar: #111827;
+  --bg-card: #1a1f2b;
+  --bg-footer: #020024;
+--navbar-border: rgba(255, 255, 255, 0.3);
+
+
+    --skill-bg: #232938;
+--skill-text: #e2e8f0;
+--skill-border: rgba(255, 255, 255, 0.08);
+
+  --text-heading: #ffffff;
+  --text-body: #e2e8f0;
+  --text-muted: #94a3b8;
+  --nav-text: #ffffff;
+
+  --accent: #6C7CFF;
+  --accent-hover: #8d99ff;
+
+  --btn-color: #6C7CFF;
+  --btn-fill: rgba(108, 124, 255, 0.22);
+  --btn-glow:
+    0 0 0 1px rgba(108, 124, 255, 0.35),
+    0 0 18px rgba(108, 124, 255, 0.35);
+  --btn-text: #ffffff;
+  --btn-bg: rgba(108, 124, 255, 0.22);
+  --btn-border: #6C7CFF;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-text: #ffffff;
+  --btn-secondary-border: rgba(255, 255, 255, 0.25);
+
+  --border-main: rgba(255, 255, 255, 0.14);
+
+--shadow:
+  0 0 0 1px rgba(108, 124, 255, 0.35),
+  0 0 28px rgba(108, 124, 255, 0.22),
+  0 0 55px rgba(108, 124, 255, 0.14);
+
+  --grid-line: rgba(255, 255, 255, 0.08);
+  --gradient-blue:
+  radial-gradient(
+    circle at 85% 20%,
+    rgba(108, 124, 255, 0.28),
+    transparent 55%
+  ),
+  radial-gradient(
+    circle at 15% 80%,
+    rgba(60, 90, 255, 0.30),
+    transparent 60%
+  );
+
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+
+/* ------------------------------------------------ */
+/* BODY */
+/* ------------------------------------------------ */
+
+body {
+  background: var(--bg-page);
+  color: var(--text-body);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ================= SECTION SLANTS ================= */
+
+.hero-slant {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+
+@media (min-width: 768px) {
+  .hero-slant {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.about-slant-top {
+  clip-path: polygon(0 5%, 100% 0, 100% 100%, 0 100%);
 }
+
+@media (min-width: 768px) {
+  .about-slant-top {
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Shake animation for invalid input */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease;
+}
+
+/* Optional: fade-in animation for popup */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease;
+}
+
+
+
