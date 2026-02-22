@@ -15,35 +15,67 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="py-6 border-t border-blue-100 
-    bg-gradient-to-br from-blue-50 via-white to-blue-100">
+    <footer
+      className="
+        relative
+        border-t border-[var(--border-main)]
+        bg-[var(--bg-footer)]
+        py-10
+      "
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-10">
 
-      <div className="w-11/12 max-w-5xl mx-auto">
+        {/* Top Section */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
 
-        {/* Top Row */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          {/* Logo & Tagline */}
+          <div className="space-y-4">
+            <Logo />
+            <p className="text-sm text-[var(--text-muted)] max-w-xs">
+              Crafting scalable web experiences with clean design and
+              modern technology.
+            </p>
+          </div>
 
-          {/* Logo */}
-          <Logo />
-
-          {/* Links */}
-          <div className="flex flex-col items-end gap-2 text-gray-700 text-sm">
+          {/* Navigation Links */}
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm md:justify-center">
             {links.map((link, index) => (
               <a
                 key={index}
                 href={link.href}
-                className="hover:text-blue-600 transition-colors duration-200"
+                className="
+                  text-[var(--text-body)]
+                  transition-colors duration-300
+                  hover:text-[var(--accent)]
+                "
               >
                 {link.name}
               </a>
             ))}
           </div>
 
+          {/* Right Side Accent Block */}
+          <div className="md:text-right space-y-4">
+            <div className="w-10 h-[3px] bg-[var(--accent)] md:ml-auto rounded-full" />
+            <p className="text-sm text-[var(--text-muted)]">
+              Let’s build something meaningful together.
+            </p>
+          </div>
+
         </div>
 
-        {/* Copyright */}
-        <div className="mt-4 text-gray-600 text-sm">
-          © {currentYear} Chandana P. All rights reserved.
+        {/* Divider */}
+        <div className="my-8 h-px bg-[var(--border-main)]" />
+
+        {/* Bottom Row */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[var(--text-muted)]">
+          <p>
+            © {currentYear} Chandana P. All rights reserved.
+          </p>
+
+          <p className="text-[var(--text-body)]">
+            Built with care.
+          </p>
         </div>
 
       </div>

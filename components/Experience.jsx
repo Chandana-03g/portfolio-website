@@ -84,111 +84,113 @@ export default function Experience() {
             </div>
 
             {/* MAIN CARD */}
-            <motion.div
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.3 }}
-              className="
-              relative
-              flex-1
-              bg-[var(--bg-card)]
-              border border-[var(--border-main)]
-              rounded-2xl
-              p-6
-              overflow-hidden
-              "
-              style={{ boxShadow: "var(--shadow)" }}
-            >
+          <motion.div
+  whileHover={{ y: -4 }}
+  transition={{ duration: 0.3 }}
+  className="
+  relative
+  flex-1
+  bg-[var(--bg-card)]
+  border border-[var(--border-main)]
+  rounded-2xl
+  p-5 md:p-6
+  overflow-hidden
+  "
+  style={{ boxShadow: "var(--shadow)" }}
+>
 
-              {/* TOP ACCENT LINE (Perfectly aligned) */}
-              <div className="absolute inset-x-0 top-0 h-[4px] bg-[var(--accent)]" />
+  {/* TOP ACCENT LINE */}
+  <div className="absolute inset-x-0 top-0 h-[4px] bg-[var(--accent)]" />
 
-              {/* NUMBER BADGE */}
-              <div className="
-                absolute -top-3 -right-3
-                bg-[var(--accent)]
-                text-white
-                text-xs
-                font-semibold
-                px-3 py-1
-                rounded-lg
-                shadow-md
-              ">
-                {String(exp.id).padStart(2, "0")}
-              </div>
+  {/* NUMBER BADGE */}
+  <div
+    className="
+    absolute top-4 right-4
+    w-9 h-9
+    rounded-full
+    bg-[var(--accent)]
+    text-white
+    flex items-center justify-center
+    text-xs font-semibold
+    shadow-md
+    "
+  >
+    {String(exp.id).padStart(2, "0")}
+  </div>
 
-              {/* HEADER */}
-              <div className="flex items-start gap-4">
+  {/* HEADER */}
+  <div className="flex items-start gap-4">
 
-                <div className="
-                  w-11 h-11
-                  rounded-xl
-                  bg-[var(--btn-fill)]
-                  flex items-center justify-center
-                  text-[var(--accent)]
-                  text-lg
-                ">
-                  <FiBriefcase />
-                </div>
+    <div className="
+      w-10 h-10
+      rounded-xl
+      bg-[var(--btn-fill)]
+      flex items-center justify-center
+      text-[var(--accent)]
+      text-lg
+    ">
+      <FiBriefcase />
+    </div>
 
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold text-[var(--text-heading)]">
-                    {exp.role}
-                  </h3>
+    <div>
+      <h3 className="text-lg font-semibold text-[var(--text-heading)]">
+        {exp.role}
+      </h3>
 
-                  <p className="text-[var(--accent)] text-sm mt-1">
-                    {exp.company}
-                  </p>
+      <p className="text-[var(--accent)] text-sm mt-1">
+        {exp.company}
+      </p>
 
-                  <div className="flex items-center gap-3 mt-1 text-xs text-[var(--text-muted)]">
-                    <div className="flex items-center gap-1">
-                      <FiMapPin size={12} />
-                      {exp.location}
-                    </div>
-                    <span>•</span>
-                    <span>{exp.type}</span>
-                  </div>
-                </div>
-              </div>
+      <div className="flex items-center gap-3 mt-1 text-xs text-[var(--text-muted)]">
+        <div className="flex items-center gap-1">
+          <FiMapPin size={12} />
+          {exp.location}
+        </div>
+        <span>•</span>
+        <span>{exp.type}</span>
+      </div>
+    </div>
+  </div>
 
-              {/* DESCRIPTION */}
-              <p className="mt-5 text-sm text-[var(--text-body)] leading-relaxed">
-                {exp.description}
-              </p>
+  {/* DESCRIPTION */}
+  <p className="mt-4 text-sm text-[var(--text-body)] leading-relaxed">
+    {exp.description}
+  </p>
 
-              {/* ACHIEVEMENTS */}
-              <ul className="mt-5 space-y-3 text-sm text-[var(--text-body)]">
-                {exp.achievements.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <FiCheckCircle
-                      size={16}
-                      className="text-[var(--accent)] mt-0.5"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+  {/* ACHIEVEMENTS */}
+  <ul className="mt-4 space-y-2.5 text-sm text-[var(--text-body)]">
+    {exp.achievements.map((item, i) => (
+      <li key={i} className="flex items-start gap-3">
+        <FiCheckCircle
+          size={16}
+          className="text-[var(--accent)] mt-0.5"
+        />
+        {item}
+      </li>
+    ))}
+  </ul>
 
-              {/* TECH STACK */}
-              <div className="flex flex-wrap gap-2 mt-6">
-                {exp.tech.map((tech, i) => (
-                  <span
-                    key={i}
-                    className="
-                    px-3 py-1 text-xs rounded-full
-                    bg-[var(--skill-bg)]
-                    text-[var(--skill-text)]
-                    border border-[var(--skill-border)]
-                    transition-all duration-300
-                    hover:border-[var(--accent)]
-                    hover:text-[var(--accent)]
-                    "
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+  {/* TECH STACK */}
+  <div className="flex flex-wrap gap-2 mt-5">
+    {exp.tech.map((tech, i) => (
+      <span
+        key={i}
+        className="
+        px-3 py-1 text-xs rounded-full
+        bg-[var(--skill-bg)]
+        text-[var(--skill-text)]
+        border border-[var(--skill-border)]
+        transition-all duration-300
+        hover:border-[var(--accent)]
+        hover:text-[var(--accent)]
+        "
+      >
+        {tech}
+      </span>
+    ))}
+  </div>
 
-            </motion.div>
+</motion.div>
 
           </div>
         ))}
