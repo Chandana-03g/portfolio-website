@@ -10,45 +10,50 @@ import {
 
 const experiences = [
   {
-    id: 1,
-    duration: "Jan 2023 – Present",
-    role: "Senior Full Stack Developer",
-    company: "TechCorp Solutions",
-    location: "San Francisco, CA",
-    type: "Full-time",
-    description:
-      "Leading development of enterprise-scale web applications serving 500K+ users.",
-    achievements: [
-      "Architected microservices reducing load time by 60%",
-      "Led team delivering features 40% faster",
-      "Improved CI/CD deployment frequency by 300%",
-      "Mentored junior developers in production systems"
-    ],
-    tech: ["React", "Node.js", "AWS", "Docker", "PostgreSQL", "Redis"]
-  }
+  id: 1,
+  duration: "Dec 2025 – Present",
+  role: "Web Development Intern",
+  company: "Anave Enterprises LLP",
+  location: "Remote",
+  type: "Internship",
+
+  description:
+    "Contributed to frontend and backend development by building responsive interfaces, developing admin functionalities, and integrating APIs for seamless data flow.",
+
+  achievements: [
+    "Built responsive UI components and interactive animations using Next.js, TypeScript, Tailwind CSS, and GSAP",
+    "Developed admin panel features with CRUD operations for efficient data management",
+    "Designed and integrated REST APIs to connect frontend with backend systems",
+    "Managed data flow and ensured consistency across different application modules"
+  ],
+
+  tech: ["Next.js", "TypeScript", "Tailwind CSS", "GSAP", "Node.js"]
+}
 ];
 
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative py-20 px-6 sm:px-10 md:px-16 scroll-mt-24"
+      className="relative pt-24 pb-32 px-6 sm:px-10 md:px-16 lg:px-24 scroll-mt-24 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
 
         {/* HEADING */}
-        <div className="mb-14 relative">
-          <div className="flex items-center gap-3 relative">
-            <span className="w-8 h-[3px] bg-[var(--accent)] md:hidden rounded-full" />
-            <span className="absolute -left-6 top-2 w-[3px] h-20 bg-[var(--accent)] rounded-full hidden md:block" />
-            <span className="text-sm tracking-[0.25em] uppercase text-[var(--accent)] font-medium">
+        <div className="mb-12 md:mb-14">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="w-8 h-[2px] bg-[var(--accent)] rounded-full md:hidden" />
+            <p className="text-[12px] md:text-[11px] tracking-[0.3em] md:tracking-[0.35em] uppercase text-[var(--accent)] font-light z-10">
               Experience
-            </span>
+            </p>
           </div>
 
-          <h2 className="mt-5 text-3xl md:text-4xl font-bold text-[var(--text-heading)]">
-            Work History
-          </h2>
+          <div className="flex items-center gap-4 mb-6 md:mb-8">
+            <div className="hidden md:block bg-[var(--accent)] opacity-80 w-[2px] h-12 rounded-full" />
+            <h2 className="text-[clamp(26px,4.5vw,42px)] font-extralight italic leading-tight text-[var(--text-heading)]">
+              Work History
+            </h2>
+          </div>
         </div>
 
         {experiences.map((exp) => (
@@ -88,19 +93,31 @@ export default function Experience() {
   whileHover={{ y: -4 }}
   transition={{ duration: 0.3 }}
   className="
+  group
   relative
   flex-1
-  bg-[var(--bg-card)]
+  bg-[var(--bg-card)]/90 backdrop-blur-[12px]
   border border-[var(--border-main)]
   rounded-2xl
   p-5 md:p-6
   overflow-hidden
+  hover:border-[var(--accent)]
+  hover:shadow-[var(--btn-glow)]
   "
   style={{ boxShadow: "var(--shadow)" }}
 >
 
+  {/* gradient blob on hover */}
+  <div
+    className="
+    absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500
+    bg-[radial-gradient(circle_at_20%_30%,var(--hover-strong),transparent_60%)]
+    pointer-events-none
+    "
+  />
+
   {/* TOP ACCENT LINE */}
-  <div className="absolute inset-x-0 top-0 h-[4px] bg-[var(--accent)]" />
+  <div className="absolute inset-x-0 top-0 h-[4px] bg-[var(--accent)] z-10" />
 
   {/* NUMBER BADGE */}
   <div

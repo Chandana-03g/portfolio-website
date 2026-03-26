@@ -1,352 +1,341 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FaGraduationCap ,FaJava} from "react-icons/fa";
-
-/* Clean consistent strength icons */
+import React, { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
+import { FaJava } from "react-icons/fa";
 import {
   FiCpu,
   FiTrendingUp,
   FiZap,
-  FiLayers
-  
+  FiLayers,
+  FiArrowUpRight,
 } from "react-icons/fi";
+import { SiPostgresql, SiMongodb, SiJavascript } from "react-icons/si";
 
-/* Proper certification tech icons */
-import {
-  SiPostgresql,
-  SiMongodb,
-  SiJava,
-  SiJavascript
-} from "react-icons/si";
+/* ── data ── */
 
-const About = () => {
-  const [activeView, setActiveView] = useState("timeline");
+const education = [
+  {
+    num: "01",
+    year: "2022 – 2026",
+    degree: "B.E in Computer Science",
+    college: "Canara Engineering College",
+    score: "CGPA 8.4",
+  },
+  {
+    num: "02",
+    year: "2020 – 2022",
+    degree: "Pre-University (PCMC)",
+    college: "St.Aloysius Pre-University College",
+    score: "Percentage 91.3%",
+  },
+  {
+    num: "03",
+    year: "2019 – 2020",
+    degree: "SSLC",
+    college: "Sri Ramakrishna Eng.Med School",
+    score: "Percentage 94.7%",
+  },
+];
 
-  useEffect(() => {
-    const cycle = () => {
-      setActiveView("timeline");
-      setTimeout(() => setActiveView("strengths"), 8000);
-      setTimeout(() => setActiveView("certifications"), 15000);
-      setTimeout(() => cycle(), 22000);
-    };
-    cycle();
-  }, []);
+const strengths = [
+  {
+    icon: FiCpu,
+    name: "Problem Solving",
+    desc: "Approaching every challenge with a first-principles mindset to build clean, logical solutions.",
+  },
+  {
+    icon: FiTrendingUp,
+    name: "Work Ethic",
+    desc: "A high-ownership approach to learning and delivering, ensuring every task is seen through to completion.",
+  },
+  {
+    icon: FiZap,
+    name: "Quick Learner",
+    desc: "Quickly internalizing new frameworks and tools to contribute effectively from day one",
+  },
+  {
+    icon: FiLayers,
+    name: "End-to-End Mindset (Full Stack)",
+    desc: "Eager to build and maintain the entire application lifecycle, from UI to the database.",
+  },
+];
 
-  const education = [
-    {
-      year: "2021",
-      title: "Pre-University",
-      place: "Science Stream",
-      highlight: "Strong academic foundation",
-    },
-    {
-      year: "2022",
-      title: "Full Stack Web Development",
-      place: "Tech Academy",
-      highlight: "Project-Based Training",
-    },
-    {
-      year: "2022 - 2026",
-      title: "Bachelor of Computer Science",
-      place: "Canara Engineering College",
-      highlight: "CGPA: 8.4/10",
-    },
-  ];
+const certs = [
+  {
+    icon: SiPostgresql,
+    name: "PostgreSQL",
+    issuer: "Udemy",
+    file: "/certificates/postgresql.pdf",
+  },
+  {
+    icon: SiMongodb,
+    name: "MongoDB",
+    issuer: "MongoDB",
+    file: "/certificates/mongodb.pdf",
+  },
+  {
+    icon: FaJava,
+    name: "Java",
+    issuer: "IIT Bombay",
+    file: "/certificates/java.pdf",
+  },
+  {
+    icon: SiJavascript,
+    name: "Web Development",
+    issuer: "IBM SkillsBuild",
+    file: "/certificates/webdevelopment.pdf",
+  },
+];
 
-  const strengths = [
-    { name: "Analytical Thinking", icon: FiCpu },
-    { name: "Hard Working", icon: FiTrendingUp },
-    { name: "Fast Learner", icon: FiZap },
-    { name: "Full Stack Development", icon: FiLayers },
-  ];
+const TABS = ["Education", "Strengths", "Certificates"];
 
-  const certifications = [
-    {
-      name: "PostgreSQL",
-      issuer: "Udemy",
-      icon: SiPostgresql,
-      link: "/certificates/aws.pdf",
-    },
-    {
-      name: "MongoDB",
-      issuer: "MongoDB",
-      icon: SiMongodb,
-      link: "/certificates/fullstack.pdf",
-    },
-    {
-      name: "Java Programming",
-      issuer: "IIT Bombay",
-   icon: FaJava,
-      link: "/certificates/java.pdf",
-    },
-    {
-      name: "Web Development",
-      issuer: "IBM SkillsBuild",
-      icon: SiJavascript,
-      link: "/certificates/dsa.pdf",
-    },
-  ];
+/* ── EDUCATION ── */
+function EducationPanel() {
+  const [open, setOpen] = useState(2);
+
+  return (
+    <div className="rounded-2xl border border-[var(--border-main)]/40 bg-[var(--bg-card)]/90 backdrop-blur-[10px] shadow-[var(--shadow)] overflow-hidden divide-y divide-[var(--border-main)]/40">
+      {education.map((item, i) => (
+        <div
+          key={i}
+          onClick={() => setOpen(open === i ? -1 : i)}
+          className="group cursor-pointer"
+        >
+          <div className="flex justify-between px-6 py-5 transition-all duration-200 group-hover:bg-[linear-gradient(0deg,var(--btn-fill),transparent)]">
+            <div className="flex gap-5 items-center">
+              <span className="text-xs tracking-widest text-[var(--accent)] opacity-50">
+                {item.num}
+              </span>
+              <div>
+  <p className="text-[16px] font-semibold text-[var(--text-heading)]">
+    {item.degree}
+  </p>
+  <p className="text-[13px] text-[var(--text-muted)]">
+    {item.college}
+  </p>
+</div>
+            </div>
+
+            <div className="flex gap-4 items-center">
+              <span className="text-[13px] text-[var(--text-muted)] hidden sm:block">
+                {item.year}
+              </span>
+              <motion.span
+                animate={{ rotate: open === i ? 45 : 0 }}
+                className="text-[var(--accent)]"
+              >
+                +
+              </motion.span>
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {open === i && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: "auto", opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+              >
+                <div className="px-6 pb-5 pt-2 flex justify-between">
+                 
+
+<span className="text-xs px-3 py-1 rounded-full bg-[var(--btn-fill)] text-[var(--accent)]">
+  {item.score}
+</span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── STRENGTHS ── */
+function StrengthsPanel() {
+  return (
+    <div className="grid sm:grid-cols-2 gap-5">
+      {strengths.map((item, i) => {
+        const Icon = item.icon;
+
+        return (
+          <div
+            key={i}
+            className="
+              relative group p-6 rounded-2xl overflow-hidden
+              border border-[var(--border-main)]/40
+              bg-[var(--bg-card)]/90 backdrop-blur-[12px]
+
+              transition-all duration-300
+              hover:border-[var(--accent)]
+              hover:-translate-y-[4px]
+              hover:shadow-[var(--btn-glow)]
+            "
+          >
+            {/* gradient blob on hover */}
+            <div
+              className="
+              absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500
+              bg-[radial-gradient(circle_at_20%_30%,var(--hover-strong),transparent_60%)]
+            "
+            />
+
+            <Icon className="relative text-[var(--accent)] text-lg mb-4 transition-transform group-hover:scale-110" />
+
+            <p className="relative text-[16px] font-semibold text-[var(--text-heading)] mb-2">
+              {item.name}
+            </p>
+
+            <p className="relative text-[14px] text-[var(--text-muted)] leading-relaxed">
+              {item.desc}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ── CERTIFICATIONS ── */
+function CertsPanel() {
+  return (
+    <div className="flex flex-col gap-4">
+      {certs.map((item, i) => {
+        const Icon = item.icon;
+
+        return (
+          <a
+            key={i}
+            href={item.file}
+            className="
+              relative group flex justify-between items-center
+              px-5 py-4 rounded-xl overflow-hidden
+              border border-[var(--border-main)]/40
+              bg-[var(--bg-card)]/90 backdrop-blur-[12px]
+
+              transition-all duration-300
+              hover:border-[var(--accent)]
+              hover:shadow-[var(--btn-glow)]
+              hover:translate-x-[4px]
+            "
+          >
+            {/* gradient hover */}
+            <div
+              className="
+              absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500
+            bg-[radial-gradient(circle_at_80%_20%,var(--hover-strong),transparent_60%)]
+            "
+            />
+
+            <div className="relative flex gap-4 items-center">
+              <Icon className="text-[var(--accent)] text-lg transition-transform group-hover:scale-110" />
+              <div>
+                <p className="text-[15px] font-semibold text-[var(--text-heading)]">
+                  {item.name}
+                </p>
+                <p className="text-[13px] text-[var(--text-muted)]">
+                  {item.issuer}
+                </p>
+              </div>
+            </div>
+
+            <FiArrowUpRight className="relative text-[var(--text-muted)] transition-all group-hover:text-[var(--accent)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
+
+
+  
+
+/* ── MAIN ── */
+export default function About() {
+  const [tab, setTab] = useState(0);
+  const ref = useRef(null);
+  useInView(ref, { once: true });
 
   return (
     <section
       id="about"
-      className="relative px-6 sm:px-10 md:px-16 lg:px-24 py-24 scroll-mt-24 about-slant-top"
+      ref={ref}
+      className="relative pt-24 pb-32 px-6 sm:px-10 md:px-16 lg:px-24 scroll-mt-24 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto">
-
-        {/* Slight left shift */}
-        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-start md:-ml-4 lg:-ml-8">
-
-          {/* LEFT SIDE */}
-       
-<div className="space-y-12 relative">
-
-  {/* Accent system */}
-  <div className="relative">
-
-    <div className="flex items-center gap-3 relative">
-      
-      {/* Horizontal line (mobile) */}
-      <span className="w-8 h-[3px] bg-[var(--accent)] md:hidden rounded-full" />
-
-      {/* Vertical line (desktop) */}
-      <span className="absolute -left-6 top-2 w-[3px] h-20 bg-[var(--accent)] rounded-full hidden md:block" />
-
-      {/* Label */}
-      <span className="text-sm tracking-[0.25em] uppercase text-[var(--accent)] font-medium">
-        About Me
-      </span>
-    </div>
-
-    <h2 className="mt-6 text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.1] text-[var(--text-heading)] max-w-xl">
-      Crafting digital experiences with passion and precision
-    </h2>
-
-  </div>
-
-  <p className="text-[var(--text-body)] leading-relaxed max-w-lg text-base md:text-lg">
-    I’m a dedicated full stack developer focused on building scalable,
-    high-performance digital solutions. With strong foundations in
-    both frontend and backend technologies, I turn complex problems
-    into intuitive and refined user experiences.
-  </p>
-
-</div>
-
-          {/* RIGHT SIDE */}
-          <div className="relative min-h-[520px] md:min-h-[520px] lg:h-[550px]">
-
-            <AnimatePresence mode="wait">
-
-              {/* ================= EDUCATION ================= */}
-              {activeView === "timeline" && (
-                <motion.div
-                  key="timeline"
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -50 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0"
-                >
-                  <h3 className="text-2xl font-semibold text-center mb-8 text-[var(--text-heading)]">
-                    Education
-                  </h3>
-
-                  <div className="relative h-[420px]">
-
-                    <div className="absolute left-1/2 -translate-x-1/2 top-0 w-[2px] h-full bg-[var(--border-main)]">
-                      <motion.div
-                        initial={{ height: "0%" }}
-                        animate={{ height: "100%" }}
-                        transition={{ duration: 3.5, ease: "easeInOut" }}
-                        className="w-full bg-[var(--accent)] origin-top"
-                      />
-                    </div>
-
-                    {education.map((item, index) => {
-                      const isLeft = index % 2 === 0;
-                      const delay = 0.6 + index * 0.7;
-                      const topPosition =
-                        `${(index / (education.length - 1)) * 80 + 10}%`;
-
-                      return (
-                        <div
-                          key={index}
-                          className="absolute w-full"
-                          style={{ top: topPosition }}
-                        >
-                          <motion.div
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{
-                              delay,
-                              duration: 0.3,
-                              type: "spring",
-                              stiffness: 200,
-                            }}
-                            className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 
-                            w-10 h-10 bg-[var(--accent)] rounded-full 
-                            flex items-center justify-center z-10 
-                            border-4 border-[var(--bg-card)] shadow-md"
-                          >
-                            <FaGraduationCap className="text-white text-lg" />
-                          </motion.div>
-
-                          <motion.div
-                            initial={{
-                              scale: 0,
-                              opacity: 0,
-                              x: isLeft ? 50 : -50,
-                            }}
-                            animate={{ scale: 1, opacity: 1, x: 0 }}
-                            transition={{
-                              delay: delay + 0.15,
-                              duration: 0.4,
-                              type: "spring",
-                              stiffness: 150,
-                            }}
-                            className={`absolute -translate-y-1/2 w-[calc(50%-35px)] ${
-                              isLeft
-                                ? "right-[calc(50%+35px)]"
-                                : "left-[calc(50%+35px)]"
-                            }`}
-                          >
-                          <div
-  className="px-5 py-3 rounded-xl bg-[var(--bg-card)] border border-[var(--border-main)]"
-  style={{ boxShadow: "var(--shadow)" }}
->
-                              <span className="text-xs text-[var(--accent)] font-semibold">
-                                {item.year}
-                              </span>
-                              <h4 className="text-sm font-semibold mt-1 text-[var(--text-heading)]">
-                                {item.title}
-                              </h4>
-                              <p className="text-[var(--text-muted)] text-xs mt-1">
-                                {item.place}
-                              </p>
-                              <p className="text-[var(--text-muted)] text-xs mt-1">
-                                {item.highlight}
-                              </p>
-                            </div>
-                          </motion.div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ================= STRENGTHS ================= */}
-              {activeView === "strengths" && (
-                <motion.div
-                  key="strengths"
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -50 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 pt-6"
-                >
-                  <h3 className="text-2xl font-semibold mb-8 text-center text-[var(--text-heading)]">
-                    Strengths
-                  </h3>
-
-                  <div className="grid sm:grid-cols-2 gap-8">
-                    {strengths.map((item, index) => {
-                      const Icon = item.icon;
-                      return (
-                        <motion.div
-                          key={index}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{
-                            delay: index * 0.25,
-                            duration: 0.5,
-                          }}
-                        className="flex items-center gap-4 p-5 rounded-xl
-bg-[var(--bg-card)]
-border border-[var(--border-main)]
-transition-all duration-300
-hover:-translate-y-2
-hover:border-[var(--accent)]"
-style={{ boxShadow: "var(--shadow)" }}
-                        >
-                          <Icon className="text-2xl text-[var(--accent)]" />
-                          <span className="font-medium text-[var(--text-heading)]">
-                            {item.name}
-                          </span>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              )}
-
-              {/* ================= CERTIFICATIONS ================= */}
-              {activeView === "certifications" && (
-                <motion.div
-                  key="certifications"
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -50 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 pt-6"
-                >
-                  <h3 className="text-2xl font-semibold mb-12 text-center text-[var(--text-heading)]">
-                    Certifications
-                  </h3>
-
-                  <div className="grid sm:grid-cols-2 gap-8">
-                    {certifications.map((item, index) => (
-                      <motion.a
-                        key={index}
-                        href={item.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          delay: index * 0.15,
-                          duration: 0.4,
-                        }}
-                       className="group relative p-6 rounded-2xl
-bg-[var(--bg-card)]
-border border-[var(--border-main)]
-transition-all duration-300
-hover:-translate-y-2
-hover:border-[var(--accent)]"
-style={{ boxShadow: "var(--shadow)" }}
-                      >
-                        <div className="relative z-10">
-                          <div className="flex items-center gap-3 mb-2">
-                            {item.icon && <item.icon className="text-[var(--accent)] text-xl" />}
-                            <h4 className="font-semibold text-lg text-[var(--text-heading)]">
-                              {item.name}
-                            </h4>
-                          </div>
-
-                          <p className="text-sm text-[var(--text-muted)]">
-                            {item.issuer}
-                          </p>
-
-                          <div className="mt-5 flex items-center text-sm text-[var(--accent)] font-medium opacity-0 group-hover:opacity-100 transition-all duration-300">
-                            View Certificate →
-                          </div>
-                        </div>
-                      </motion.a>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-
-            </AnimatePresence>
+        {/* HEADING */}
+        <div className="mb-12 md:mb-14">
+          <div className="flex items-center gap-3 mb-4">
+            <span className="w-8 h-[2px] bg-[var(--accent)] rounded-full md:hidden" />
+            <p className="text-[14px] md:text-[15px] italic tracking-widest text-[var(--accent)] font-medium z-10">
+              About Me
+            </p>
           </div>
+
+          <div className="flex items-center gap-4 mb-6 md:mb-8">
+            <div className="hidden md:block bg-[var(--accent)] opacity-80 w-[2px] h-12 rounded-full" />
+            <h2 className="text-[clamp(26px,4.5vw,42px)] font-extralight italic leading-tight text-[var(--text-heading)]">
+              A developer just getting started.
+            </h2>
+          </div>
+
+          {/* PARAGRAPH */}
+          <p className="text-[16px] leading-[1.9] max-w-3xl text-[var(--text-body)]">
+           Computer Science student and Full Stack enthusiast, specializing in building responsive web applications. I turn technical curiosity into functional, production-ready code.
+          </p>
+        </div>
+
+
+
+        {/* FIXED TABS */}
+        <div>
+          <div className="inline-flex p-1 rounded-full bg-[var(--bg-card)] border border-[var(--border-main)]/50 mb-8 relative">
+            {TABS.map((t, i) => (
+              <button
+                key={t}
+                onClick={() => setTab(i)}
+                className="relative px-5 py-2.5 text-[14px] font-medium rounded-full z-10"
+              >
+                {tab === i && (
+                  <motion.div
+                    layoutId="tab-pill"
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                    className="absolute inset-0 rounded-full bg-[var(--accent)] shadow-[var(--btn-glow)]"
+                  />
+                )}
+
+                <span
+                  className={`relative z-10 ${
+                    tab === i
+                      ? "text-[var(--btn-text)]"
+                      : "text-[var(--text-muted)] hover:text-[var(--text-heading)]"
+                  }`}
+                >
+                  {t}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={tab}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              {tab === 0 && <EducationPanel />}
+              {tab === 1 && <StrengthsPanel />}
+              {tab === 2 && <CertsPanel />}
+            </motion.div>
+          </AnimatePresence>
+
+
 
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

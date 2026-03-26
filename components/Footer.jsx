@@ -10,6 +10,7 @@ const Footer = () => {
     { name: "Home", href: "#top" },
     { name: "About", href: "#about" },
     { name: "Projects", href: "#myprojects" },
+    { name: "Experience", href: "#experience" },
     { name: "Skills", href: "#skills" },
     { name: "Contact", href: "#contact" },
   ];
@@ -23,7 +24,7 @@ const Footer = () => {
         py-10
       "
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10">
+      <div className="max-w-8xl mx-auto px-6 sm:px-10">
 
         {/* Top Section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
@@ -68,15 +69,11 @@ const Footer = () => {
         <div className="my-8 h-px bg-[var(--border-main)]" />
 
         {/* Bottom Row */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-[var(--text-muted)]">
-          <p>
-            © {currentYear} Chandana P. All rights reserved.
-          </p>
-
-          <p className="text-[var(--text-body)]">
-            Built with care.
-          </p>
-        </div>
+        <div className="flex justify-center items-center text-sm text-[var(--text-muted)]">
+  <p className="text-center">
+    &copy; {currentYear} Chandana P.
+  </p>
+</div>
 
       </div>
     </footer>

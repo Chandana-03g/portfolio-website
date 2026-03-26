@@ -39,20 +39,20 @@ const Navbar = () => {
     { id: "top", label: "Home" },
     { id: "about", label: "About" },
     { id: "myprojects", label: "Projects" },
+    { id: "experience", label: "Experience" },
     { id: "skills", label: "Skills" },
-    { id: "contact", label: "Contact" },
   ];
 
   /* ---------------- MENU CONTROL ---------------- */
 
   const openMenu = () => {
     setIsMenuOpen(true);
-    document.body.style.overflow = "hidden";
+   document.documentElement.style.overflow = "hidden";
   };
 
   const closeMenu = () => {
     setIsMenuOpen(false);
-    document.body.style.overflow = "auto";
+document.documentElement.style.overflow = "auto";
   };
 
   /* ---------------- SCROLL EFFECT ---------------- */
@@ -97,25 +97,26 @@ const Navbar = () => {
   return (
     <>
       {/* NAVBAR */}
-      <nav className="fixed top-5 left-0 w-full z-50 px-4">
-        <div
-  className={`
-    w-full h-[60px] md:h-[64px]
-    rounded-2xl
-    px-5 sm:px-6 lg:px-10
-    flex items-center justify-between
-    border border-[var(--navbar-border)]
-    transition-all duration-300
-    ${
-      isScroll
-        ? "bg-[color:var(--bg-navbar)]/80 backdrop-blur-lg shadow-[var(--shadow)]"
-        : "bg-[var(--bg-navbar)]"
-    }
-  `}
->
+   <nav className="fixed top-4 left-0 w-full z-50">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div
+      className={`
+        w-full h-14 sm:h-16
+        rounded-2xl
+        flex items-center justify-between px-3 sm:px-4
+        border border-[var(--navbar-border)]
+        transition-all duration-300
+        ${
+          isScroll
+            ? "bg-[color:var(--bg-navbar)]/80 backdrop-blur-lg shadow-[var(--shadow)]"
+            : "bg-[var(--bg-navbar)]"
+        }
+      `}
+    >
           {/* LOGO */}
           <a href="#top" className="flex items-center h-full">
-            <div className="scale-70 md:scale-65 origin-left">
+            <div className="scale-[0.70] md:scale-[0.65] origin-left">
               <Logo />
             </div>
           </a>
@@ -144,6 +145,24 @@ const Navbar = () => {
                 />
               </li>
             ))}
+
+<li>
+  <a
+    href="#contact"
+    className="
+      px-5 py-2 rounded-xl
+      text-[13px] font-medium
+      bg-[var(--accent)]
+      text-[var(--btn-text)]
+      border border-[var(--btn-border)]
+      transition-all duration-300
+      hover:opacity-90 hover:-translate-y-[1px]
+      shadow-[var(--btn-glow)]
+    "
+  >
+    Let’s Talk →
+  </a>
+</li>
 
             {/* THEME TOGGLE */}
             <li>
@@ -184,6 +203,7 @@ const Navbar = () => {
             </button>
           </div>
         </div>
+        </div>
       </nav>
 
       {/* BACKDROP */}
@@ -196,7 +216,7 @@ const Navbar = () => {
 
       {/* MOBILE DRAWER */}
       <div
-        className={`fixed top-0 right-0 h-screen w-72
+        className={`fixed top-0 right-0 h-screen w-[85%] max-w-sm
           bg-[var(--bg-navbar)]
           border-l border-[var(--navbar-border)]
           shadow-[var(--shadow)]
@@ -225,6 +245,22 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
+          <a
+  href="#contact"
+  onClick={closeMenu}
+  className="
+    mt-4 text-center
+    px-5 py-3 rounded-xl
+    bg-[var(--accent)]
+    text-[var(--btn-text)]
+    border border-[var(--btn-border)]
+    shadow-[var(--btn-glow)]
+    transition-all duration-300
+  "
+>
+  Let’s Talk →
+</a>
+
         </div>
       </div>
     </>
